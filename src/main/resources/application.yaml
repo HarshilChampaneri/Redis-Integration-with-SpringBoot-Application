@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: redis
+
+  #  Redis Configurations:
+  data:
+    redis:
+      url: redis://default:pass@localhost:6379
+      database: 0
+      timeout: 60000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 1
+          max-wait: -1ms
+
+#  Cache Configurations:
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000      # Cache TTL: 10 minutes (in milliseconds)
+      cache-null-values: false
+
+
+  # Database Configurations:
+  datasource:
+    url: jdbc:postgresql://localhost:5421/cache_db
+    username: user
+    password: pass
+    driver-class-name: org.postgresql.Driver
+
+  # Hibernate Configurations:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
